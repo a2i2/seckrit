@@ -16,14 +16,14 @@ Seckrit can either be used as a regular Python script on a local machine or appl
 
 ### As a script
 
-1. Write a [manifest file](./example_manifest.yml) that conforms to the [schema](manifest_schema.yml). This file lists the secrets you want to fetch and how they should be made available to the app.
+1. Write a [manifest file](./src/example_manifest.yml) that conforms to the [schema](./src/manifest_schema.yml). This file lists the secrets you want to fetch and how they should be made available to the app.
 2. Set an environment variable `GOOGLE_APPLICATION_CREDENTIALS` to the location of a GCP service account file. This can be done inline when running the command if you like.
 3. Run `python3 seckrit.py /path/to/manifest.yml`.
 4. Run `. /path/to/environment && /path/to/your/app`. This will set environment variables before running your app. If you like, you can also delete the environment file after reading it.
 
 ### In a Kubernetes Deployment
 
-1. Write a [manifest file](./example_manifest.yml) and embed it in a Kubernetes `ConfigMap`.
+1. Write a [manifest file](./src/example_manifest.yml) and embed it in a Kubernetes `ConfigMap`.
 2. In your `Deployment`, define an `initContainer` that mounts the manifest `ConfigMap` as a file.
 3. Set an environment variable `GOOGLE_APPLICATION_CREDENTIALS` to the value of a Kubernetes `Secret` that contains the service account.
 4. Define a named volume to share between the `initContainer` and the `container`. This volume is where secrets will be stored, so it should encompass the paths you used in your manifest file.
