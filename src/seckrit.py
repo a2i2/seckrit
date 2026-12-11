@@ -5,7 +5,7 @@ import cerberus
 import json
 import os
 import yaml
-from google.cloud import secretmanager_v1beta1
+from google.cloud import secretmanager
 from google.oauth2 import service_account
 
 
@@ -15,8 +15,7 @@ def main(args):
         manifest = load_valid_manifest(args.manifest_file)
 
         # Create the GCP Secret Manager client using the default credential provider chain.
-        client = secretmanager_v1beta1.SecretManagerServiceClient()
-        project = client.project_path(manifest["gcp_project_id"])
+        client = secretmanager.SecretManagerServiceClient()
 
         # Prepare paths to write a file containing environment variables.
         create_parent_dirs(manifest["environment_file"])
@@ -24,7 +23,7 @@ def main(args):
             # Load each secret specified in the YAML file.
             for secret_info in manifest["secrets"]:
                 latest_version = client.secret_version_path(manifest["gcp_project_id"], secret_info["name"], "latest")
-                secret = client.access_secret_version(latest_version).payload.data
+                secret = client.access_secret_version(name=latest_version).payload.data
                 secret_type = secret_info["type"]
 
                 if secret_type == "environment_variable":
